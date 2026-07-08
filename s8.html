@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Registration Form</title>
+</head>
+<body>
+
+<h2>Registration Form</h2>
+
+<form onsubmit="return alert_msg()">
+
+    Name:
+    <input type="text" id="Name"><br><br>
+
+    Gender:
+    <input type="radio" name="gender" value="Male"> Male
+
+    <input type="radio" name="gender" value="Female"> Female
+    <br><br>
+
+    Email:
+    <input type="text" id="Email"><br><br>
+
+    Phone No:
+    <input type="text" id="phone_no"><br><br>
+
+    Password:
+    <input type="password" id="Password"><br><br>
+
+    <input type="submit" value="Register">
+
+</form>
+
+<p id="demo">Welcome</p>
+
+<button onclick="changeText()">Change Text</button>
+
+<script>
+
+function alert_msg() {
+
+    var name = document.getElementById("Name").value;
+    var gender = document.querySelector('input[name="gender"]:checked');
+    var email = document.getElementById("Email").value;
+    var phone = document.getElementById("phone_no").value;
+    var password = document.getElementById("Password").value;
+
+    if (name == "") {
+        alert("Enter your Name");
+        return false;
+    }
+
+    if (gender == null) {
+        alert("Select your Gender");
+        return false;
+    }
+
+    var emailPattern = /^[^ ]+@[^ ]+\.[a-z]{2,3}$/;
+
+    if (email == "") {
+        alert("Enter your Email");
+        return false;
+    }
+
+    if (!emailPattern.test(email)) {
+        alert("Enter a valid Email");
+        return false;
+    }
+
+    var mobilePattern = /^(?:\+91|91|0)?[6-9]\d{9}$/;
+
+    if (phone == "") {
+        alert("Enter your Phone Number");
+        return false;
+    }
+
+    if (!mobilePattern.test(phone)) {
+        alert("Enter a valid Phone Number");
+        return false;
+    }
+
+    if (password == "") {
+        alert("Enter your Password");
+        return false;
+    }
+
+    alert("You have entered all the details successfully!");
+    return true;
+}
+
+function changeText() {
+    document.getElementById("demo").style.color = "red";
+    document.getElementById("demo").style.fontSize = "30px";
+    document.getElementById("demo").innerHTML = "Welcome to Computer";
+}
+
+</script>
+
+</body>
+</html>
